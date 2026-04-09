@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopEasy – 3D Printing Products</title>
+
+<!-- FONT AWESOME ICONS -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f4f4;
+  padding-top: 75px;   /* space for fixed header */
+  padding-bottom: 80px; /* space for fixed footer */
+}
+
+/* Header */
+header {
+  background: #f5f5dc;
+  padding: 15px 1px;
+  font-size: 22px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #ac1896;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.cart-link {
+  position: relative;
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+  padding: 10px 25px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 2px 7px rgba(0,0,0,0.2);
+}
+
+.cart-count {
+  position: absolute;
+  top: -5px;
+  right: 8px;
+  background: red;
+  color: white;
+  font-size: 12px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* PRODUCT GRID */
+.product-container {
+  max-width: 1100px;
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 20px;
+  padding: 0 5px;
+}
+
+/* PRODUCT CARD */
+.product {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.product img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform .3s ease;
+}
+
+/* ZOOM EFFECT */
+.product:hover img{
+  transform: scale(1.15);
+}
+
+.product h3 {
+  font-size: 16px;
+  margin: 10px 0 5px;
+}
+
+.product p {
+  margin: 5px 0;
+  font-weight: bold;
+  color: green;
+}
+
+.product button {
+  padding: 8px 15px;
+  background: #0099cc;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.product button:hover {
+  background: #0077aa;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .product-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* FOOTER NAVBAR */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #f5f5dc;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+  z-index: 2000;
+}
+
+.bottom-nav a {
+  text-decoration: none;
+  color: #ac1896;
+  font-size: 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bottom-nav i {
+  font-size: 22px;
+  margin-bottom: 3px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+   🛒  ANU 3D Printing Products
+  <a href="cart.html" class="cart-link">
+    🛒 <span class="cart-count" id="cartCount">0</span>
+  </a>
+</header>
+
+<div class="product-container">
+
+  <!-- PRODUCT LIST SAME AS YOU PROVIDED -->
+  
+   <div class="product" data-name="PhotoFrame with stand" data-price="198">
+    <img src="https://i.postimg.cc/jdG7yqyj/Whats-App-Image-2025-11-07-at-08-53-58-099fbba9.jpg">
+    <h3>PhotoFrame with stand</h3>
+    <p>₹750</p>
+    <button onclick="handleView('amount1.html')">View</button>
+  </div>
+
+  <div class="product" data-name="Birthday Frame" data-price="430">
+    <img src="https://i.postimg.cc/jjvL5yK0/Whats-App-Image-2025-11-07-at-10-54-50-03bd0c20.jpg">
+    <h3>Birthday Frame</h3>
+    <p>₹504</p>
+    <button onclick="handleView('amount2.html')">View</button>
+  </div>
+
+  <div class="product" data-name="Wood Engraved Frame" data-price="330">
+    <img src="https://i.postimg.cc/43XqNgLz/Whats-App-Image-2025-11-07-at-08-53-58-6ab0890f.jpg">
+    <h3>Wood Engraved Frame</h3>
+    <p>₹450</p>
+    <button onclick="handleView('amount3.html')">View</button>
+  </div>
+
+  <div class="product" data-name="Designer Table Frame" data-price="430">
+    <img src="https://i.postimg.cc/mgSRSVKN/Whats-App-Image-2025-11-07-at-08-53-58-ee900066.jpg">
+    <h3>Designer Table Frame</h3>
+    <p>₹550</p>
+    <button onclick="handleView('amount4.html')">View</button>
+  </div>
+
+  <div class="product" data-name="Couples Photos Frame" data-price="800">
+    <img src="https://i.postimg.cc/ZYLxQdQY/Whats-App-Image-2025-12-10-at-19-33-29-dd4202ed.jpg">
+    <h3>Couples Photos Frame</h3>
+    <p>₹1200</p>
+    <button onclick="handleView('amount5.html')">View</button>
+  </div>
+
+  
+  <div class="product">
+    <img src="https://i.postimg.cc/Twnv9TCn/IMG-20260205-085304-593.webp">
+    <h3>Heart Photo Keychain</h3>
+    <p>₹60</p>
+    <button onclick="handleView('amount6.html')">View</button>
+  </div>
+
+
+  <div class="product">
+    <img src="https://i.postimg.cc/8PtjFrN2/Whats-App-Image-2025-11-13-at-17-21-01-f874ea59.jpg">
+    <h3>Letter Keychain</h3>
+    <p>₹19</p>
+    <button onclick="handleView('amount7.html')">View</button>
+  </div>
+
+
+  <div class="product">
+    <img src="https://i.postimg.cc/Y0v1FPFv/IMG-20251228-214639.jpg">
+    <h3>TwinVibe Keychain</h3>
+    <p>₹49</p>
+    <button onclick="handleView('amount8.html')">View</button>
+  </div>
+
+
+  <div class="product">
+    <img src="https://i.postimg.cc/8zNwYNwz/IMG-20260113-115730-jpg.jpg">
+    <h3>Keychain</h3>
+    <p>₹49</p>
+    <button onclick="handleView('amount9.html')">View</button>
+  </div>
+  
+  <div class="product">
+    <img src="https://i.postimg.cc/Nf5QHvRG/IMG-20250818-113018-jpg.jpg">
+    <h3>Keychain</h3>
+    <p>₹49</p>
+    <button onclick="handleView('amount10.html')">View</button>
+  </div>
+ 
+  <div class="product">
+    <img src="https://i.postimg.cc/QdMQBmwt/Whats-App-Image-2025-11-11-at-21-44-53-fcc15956.jpg">
+    <h3>Name Stand</h3>
+    <p>₹198</p>
+    <button onclick="handleView('amount11.html')">View</button>
+  </div>
+   
+  <div class="product" data-name="Unicorn Keychain" data-price="164">
+    <img src="https://i.postimg.cc/YqyS3KZm/Whats-App-Image-2025-11-13-at-16-38-51-95a7e4ab.jpg">
+    <h3>Custom Name Keychain</h3>
+    <p>₹49</p>
+    <button onclick="handleView('amount12.html')">View</button>
+  </div>
+
+  <div class="product" data-name="Unicorn Keychain" data-price="164">
+    <img src="https://i.postimg.cc/d17n7YHx/Whats-App-Image-2025-11-11-at-21-44-54-bf83779a.jpg">
+    <h3>Unicorn Keychain</h3>
+    <p>₹49</p>
+    <button onclick="handleView('amount13.html')">View</button>
+  </div>
+
+  <div class="product" data-name="Unicorn Keychain" data-price="164">
+    <img src="https://i.postimg.cc/7YxmMjVj/Whats-App-Image-2026-04-08-at-8-10-59-PM.jpg">
+    <h3>Car Keychain</h3>
+    <p>₹49</p>
+    <button onclick="handleView('amount14.html')">View</button>
+  </div>
+
+ <div class="product" data-name="Ganesh Toy" data-price="430">
+    <img src="https://i.postimg.cc/HkGtNXhY/Whats-App-Image-2025-11-11-at-21-44-54-04fbd41c.jpg">
+    <h3>Ganesh Toy</h3>
+    <p>₹143</p>
+    <button onclick="handleView('amount15.html')">View</button>
+  </div>
+
+  <div class="product" data-name="Cat Toy" data-price="430">
+    <img src="https://i.postimg.cc/JzQV7b8P/Whats-App-Image-2025-11-13-at-17-42-54-00c64266.jpg">
+    <h3>Cat Toy</h3>
+    <p>₹150</p>
+    <button onclick="handleView('amount16.html')">View</button>
+  </div>
+
+</div>
+
+  <!-- Continue same for your remaining items... -->
+
+</div>
+
+<footer>
+ <div class="bottom-nav">
+
+    <a href="product.html">
+      <i class="fa-solid fa-house"></i>
+      Home
+    </a>
+
+    <a href="signup.html">
+      <i class="fa-solid fa-user"></i>
+      Profile
+    </a>
+
+     <a href="search.html">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      Search
+    </a>
+
+    <a href="cart.html">
+      <i class="fa-solid fa-cart-shopping"></i>
+      Cart
+    </a>
+
+    <a href="contacts.html">
+      <i class="fa-solid fa-headset"></i>
+      Help
+    </a>
+
+  </div>
+</footer>
+
+<script>
+function handleView(page){
+  window.location.href = page;
+}
+
+// CART COUNT
+function updateCartCount(){
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  let count = cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById('cartCount').innerText = count;
+}
+updateCartCount();
+</script>
+
+</body>
+</html>
